@@ -2,7 +2,7 @@
   "deployer_otel_collector_image": "ghcr.io/blindern/otel-collector@sha256:f5df8362948c970a85b944d943ad4d8b7efb85c61b4c155eff2f30fbb6911e73",
   "deployer_confluence_image": "ghcr.io/blindern/confluence@sha256:9c410617d9358cac97a76419c5ddbeb4f8f826ebf12b163faf223be8ac43551b",
   "deployer_deployer_primary_image": "ghcr.io/blindern/deployer@sha256:b92fc2625936bf4413a9acc1b5e1573f7f3995c5f98b201ec2affbecf00f14c7",
-  "deployer_deployer_secondary_image": "ghcr.io/blindern/deployer@sha256:b92fc2625936bf4413a9acc1b5e1573f7f3995c5f98b201ec2affbecf00f14c7",
+  "deployer_deployer_secondary_image": "ghcr.io/blindern/deployer@sha256:c49976fbc764e7f073b92b5c45c66a85e3517b2e403d56292a991a1b89328833",
   "deployer_dugnaden_image": "blindern/dugnaden@sha256:729d5732b0d2ce30eaf70025e14035ace8521cb6aba3ef0e274aa04c49caf720",
   "deployer_energi_extractor_image": "ghcr.io/blindern/energi-extractor@sha256:3bb3602026bb6f834f5c0b1c14f1d4e3b189ca5270a26838e46c3a7d7ec0d386",
   "deployer_intern_backend_image": "ghcr.io/blindern/intern-backend@sha256:a867d263d2761e18918313c73ee5728330cd551e86c36e66fd9fa403cd66c16f",
