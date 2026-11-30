@@ -1,6 +1,6 @@
 {
   "deployer_otel_collector_image": "ghcr.io/blindern/otel-collector@sha256:f5df8362948c970a85b944d943ad4d8b7efb85c61b4c155eff2f30fbb6911e73",
-  "deployer_confluence_image": "ghcr.io/blindern/confluence@sha256:9c410617d9358cac97a76419c5ddbeb4f8f826ebf12b163faf223be8ac43551b",
+  "deployer_confluence_image": "ghcr.io/blindern/confluence@sha256:e369a6cd276d443553f30809209ae41660b25d690f4a9d18ea08a27f44683dad",
   "deployer_deployer_primary_image": "ghcr.io/blindern/deployer@sha256:35dc144cf9248e31b0aa6b7aac4989bfa6db3728aeabaee21e06d914b0d712e7",
   "deployer_deployer_secondary_image": "ghcr.io/blindern/deployer@sha256:35dc144cf9248e31b0aa6b7aac4989bfa6db3728aeabaee21e06d914b0d712e7",
   "deployer_dugnaden_image": "blindern/dugnaden@sha256:729d5732b0d2ce30eaf70025e14035ace8521cb6aba3ef0e274aa04c49caf720",
