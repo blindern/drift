@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "25d83c16b227aa525370eea069d51925",
+    "content-hash": "1c9a5559e72d50acb733c330b76ec6fa",
     "packages": [
         {
             "name": "blindern/simplesamlphp-module-fbs",
@@ -1687,16 +1687,16 @@
         },
         {
             "name": "open-telemetry/opentelemetry-auto-guzzle",
-            "version": "1.5.0",
+            "version": "1.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/contrib-auto-guzzle.git",
-                "reference": "b207e98276b136a6a401907a52ec82c2ca03ee19"
+                "reference": "745ad663fed9aab41b7ea5e2e6ce1826ed893387"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-guzzle/zipball/b207e98276b136a6a401907a52ec82c2ca03ee19",
-                "reference": "b207e98276b136a6a401907a52ec82c2ca03ee19",
+                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-guzzle/zipball/745ad663fed9aab41b7ea5e2e6ce1826ed893387",
+                "reference": "745ad663fed9aab41b7ea5e2e6ce1826ed893387",
                 "shasum": ""
             },
             "require": {
@@ -1720,6 +1720,14 @@
                 "vimeo/psalm": "^6.10.0"
             },
             "type": "library",
+            "extra": {
+                "ci": {
+                    "composer-requires": {
+                        "guzzlehttp/guzzle:^7": "8.1",
+                        "guzzlehttp/guzzle:^8": "8.1"
+                    }
+                }
+            },
             "autoload": {
                 "files": [
                     "_register.php"
@@ -1743,10 +1751,10 @@
                 "tracing"
             ],
             "support": {
-                "source": "https://github.com/opentelemetry-php/contrib-auto-guzzle/tree/1.5.0"
+                "source": "https://github.com/opentelemetry-php/contrib-auto-guzzle/tree/1.5.1"
             },
-            "time": "2026-09-02T12:13:51+00:00",
-            "published-time": "2026-09-22T07:43:34+00:00"
+            "time": "2026-11-28T09:04:03+00:00",
+            "published-time": "2026-11-28T09:13:59+00:00"
         },
         {
             "name": "open-telemetry/opentelemetry-auto-pdo",
@@ -1817,16 +1825,16 @@
         },
         {
             "name": "open-telemetry/opentelemetry-auto-symfony",
-            "version": "1.7.0",
+            "version": "1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/contrib-auto-symfony.git",
-                "reference": "017ce3c83c26f0c86c4f95262a773c5c89104537"
+                "reference": "1f54cd3c324209664ab2c7cb85effd078d25e865"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-symfony/zipball/017ce3c83c26f0c86c4f95262a773c5c89104537",
-                "reference": "017ce3c83c26f0c86c4f95262a773c5c89104537",
+                "url": "https://api.github.com/repos/opentelemetry-php/contrib-auto-symfony/zipball/1f54cd3c324209664ab2c7cb85effd078d25e865",
+                "reference": "1f54cd3c324209664ab2c7cb85effd078d25e865",
                 "shasum": ""
             },
             "require": {
@@ -1879,23 +1887,23 @@
                 "tracing"
             ],
             "support": {
-                "source": "https://github.com/opentelemetry-php/contrib-auto-symfony/tree/1.7.0"
+                "source": "https://github.com/opentelemetry-php/contrib-auto-symfony/tree/1.7.1"
             },
-            "time": "2026-10-25T20:20:05+00:00",
-            "published-time": "2026-10-25T20:24:55+00:00"
+            "time": "2026-11-28T09:04:03+00:00",
+            "published-time": "2026-11-28T09:14:09+00:00"
         },
         {
             "name": "open-telemetry/sdk",
-            "version": "1.17.0",
+            "version": "1.18.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/opentelemetry-php/sdk.git",
-                "reference": "5b823e465b0fabdf5019aef6aa2e430285949e7b"
+                "reference": "d6a4c614f217f8492ab2e15f6ec00021c9b026ea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/opentelemetry-php/sdk/zipball/5b823e465b0fabdf5019aef6aa2e430285949e7b",
-                "reference": "5b823e465b0fabdf5019aef6aa2e430285949e7b",
+                "url": "https://api.github.com/repos/opentelemetry-php/sdk/zipball/d6a4c614f217f8492ab2e15f6ec00021c9b026ea",
+                "reference": "d6a4c614f217f8492ab2e15f6ec00021c9b026ea",
                 "shasum": ""
             },
             "require": {
@@ -1943,7 +1951,7 @@
                     ]
                 },
                 "branch-alias": {
-                    "dev-main": "1.17.x-dev"
+                    "dev-main": "1.18.x-dev"
                 }
             },
             "autoload": {
@@ -1983,8 +1991,8 @@
                 "issues": "https://github.com/open-telemetry/opentelemetry-php/issues",
                 "source": "https://github.com/open-telemetry/opentelemetry-php"
             },
-            "time": "2026-11-19T08:10:15+00:00",
-            "published-time": "2026-11-19T08:15:20+00:00"
+            "time": "2026-11-26T01:07:02+00:00",
+            "published-time": "2026-11-26T01:12:08+00:00"
         },
         {
             "name": "open-telemetry/sem-conv",
