@@ -16,7 +16,7 @@
   ],
   "require": {
     "php": "~8.5.0",
-    "simplesamlphp/simplesamlphp": "2.5.4",
+    "simplesamlphp/simplesamlphp": "2.5.5",
     "cirrusidentity/simplesamlphp-module-authoauth2": "dev-master",
     "blindern/simplesamlphp-module-fbs": "dev-master",
     "open-telemetry/sdk": "1.17.0",
