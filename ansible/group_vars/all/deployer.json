@@ -5,7 +5,7 @@
   "deployer_deployer_secondary_image": "ghcr.io/blindern/deployer@sha256:925f10f332c6426542b12109440239d1977e388e1a2c4a6dea4914207e7970a9",
   "deployer_dugnaden_image": "blindern/dugnaden@sha256:729d5732b0d2ce30eaf70025e14035ace8521cb6aba3ef0e274aa04c49caf720",
   "deployer_energi_extractor_image": "ghcr.io/blindern/energi-extractor@sha256:3bb3602026bb6f834f5c0b1c14f1d4e3b189ca5270a26838e46c3a7d7ec0d386",
-  "deployer_intern_backend_image": "ghcr.io/blindern/intern-backend@sha256:96c669b6bb0a8652e225c3557cb2bed7075a91c96e6f1313f19cc07ed09a5900",
+  "deployer_intern_backend_image": "ghcr.io/blindern/intern-backend@sha256:fe5d4e84205a6c4498673e7529e085baf2c541d6efbf9f3044eb51a7ebeed5c0",
   "deployer_intern_calendar_api_image": "ghcr.io/blindern/intern-calendar-api@sha256:1999f489961de8e7cbdb9cdb93ad05c671d085a2242af2a3cf6a4768f88a0c30",
   "deployer_ldap_master_image": "ghcr.io/blindern/openldap@sha256:8bb176ddb2fc3cb90fed5974d7441b192f4702a30c01a52ff250d321d388caab",
   "deployer_ldap_slave_image": "ghcr.io/blindern/openldap@sha256:8bb176ddb2fc3cb90fed5974d7441b192f4702a30c01a52ff250d321d388caab",
