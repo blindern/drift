@@ -1,1 +1,1 @@
-nginx_front_1_image: nginx:1.31.10-alpine-otel@sha256:3698aa4676418f0f576371ede2c2b04b18290db1c1d2e80c1af0173bfd129805 # renovate
+nginx_front_1_image: nginx:1.31.11-alpine-otel@sha256:35e1d3ff886c5dc5cf98478b6eb42dcd1ad029036f9e74557a0a425db131d6a0 # renovate
