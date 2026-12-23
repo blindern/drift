@@ -32,6 +32,43 @@
   - role: printerserver-iptables-forward
     tags: printerserver-iptables-forward
 
+- hosts: fbshs1
+  become: yes
+  tags:
+    - common
+    - fstrim
+  tasks:
+    - name: Create fstrim timer drop-in dir
+      file:
+        path: /etc/systemd/system/fstrim.timer.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    # Must finish before backup-dej872-images (03:00 Europe/Oslo on doria):
+    # freed blocks fill the dej872 thin pool, and the job aborts at 85%.
+    - name: Trim daily
+      copy:
+        dest: /etc/systemd/system/fstrim.timer.d/daily.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          [Timer]
+          OnCalendar=
+          OnCalendar=daily
+          RandomizedDelaySec=0
+      register: fstrim_timer_conf
+
+    - name: Restart fstrim timer
+      systemd:
+        name: fstrim.timer
+        state: restarted
+        enabled: yes
+        daemon_reload: yes
+      when: fstrim_timer_conf.changed
+
 # Services running on fcos-1.
 - hosts: fcos-1
   become: yes
