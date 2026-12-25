@@ -1,4 +1,4 @@
-FROM atlassian/confluence:10.2.23@sha256:4c1660672430c5c81e9b227b9b9a88dae43a4eba8197a3b1af7ad7274cd1fb9b
+FROM atlassian/confluence:10.2.23@sha256:bf3e51815527c0ecf49645f1144738c8c1187c622575333e36c6952e99190098
 
 USER root
 
