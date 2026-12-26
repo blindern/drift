@@ -17,8 +17,8 @@ RUN docker-php-ext-install pdo_pgsql
 ENV OPENTELEMETRY_EXT_COMMIT=dd0e147a80d0aeac15c95ec119b146c0b2bc3285
 
 # Protobuf upstream v36.2 provides PHP extension 5.36.2.
-# renovate: datasource=github-tags depName=protocolbuffers/protobuf tag=v36.2
-ENV PROTOBUF_EXT_COMMIT=2c74169b34066ceb8ddb6b882fcb3fb32d737a55
+# renovate: datasource=github-tags depName=protocolbuffers/protobuf tag=v37.1
+ENV PROTOBUF_EXT_COMMIT=cd9ea386b0feb3983d4e9ea59bd5c07bd36f8183
 
 RUN set -eux; \
     mkdir -p /tmp/opentelemetry /tmp/protobuf; \
