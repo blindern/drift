@@ -18,6 +18,6 @@
   "deployer_uka_billett_frontend_image": "ghcr.io/blindern/billett-frontend@sha256:64c371dd8b6667888215cfe2eb92cc2f551a2dc705b012caa2cab857c1793e17",
   "deployer_uka_webserver_image": "ghcr.io/blindern/uka-webserver@sha256:441980bcf82e6748b28969a4854cb2640f1d5b118a5c1ec88f25f3874df05314",
   "deployer_users_api_image": "europe-north2-docker.pkg.dev/foreningenbs/fbs-docker/users-api@sha256:6c063cfb89fc3ae349940bf556c296d67249b2fa873bb6b65e5d474c0ed039a9",
-  "deployer_web_1_image": "ghcr.io/blindern/internal-web-1@sha256:11ffdc5ffdfc147dcf2aa2e8b8a2c9fcd8c34f916eac00258e490bdbfb859581",
+  "deployer_web_1_image": "ghcr.io/blindern/internal-web-1@sha256:9301df0038095441cd80f556b840257a056b833bb699a827dbbe97da178214fc",
   "deployer_webdavcgi_image": "ghcr.io/blindern/webdavcgi@sha256:cafb66fa64055e1bd694c85f8b1598a9393a025f2568fcc2d89f6f0344f3c3d7"
 }
