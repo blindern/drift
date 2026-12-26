@@ -27,6 +27,13 @@
     "open-telemetry/opentelemetry-auto-symfony": "1.7.3"
   },
   "config": {
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "PKSA-39dn-m1mk-x55w": "Fixed by the locked saml2-legacy >=4.21.7; remove with simplesamlphp 2.5.7"
+        }
+      }
+    },
     "allow-plugins": {
       "simplesamlphp/composer-module-installer": true,
       "simplesamlphp/composer-xmlprovider-installer": true,
