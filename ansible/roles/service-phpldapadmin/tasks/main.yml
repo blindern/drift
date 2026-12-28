@@ -46,6 +46,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ phpldapadmin_ipv4_address }}"
+        mac_address: "{{ phpldapadmin_ipv4_address | service_mac }}"
     volumes:
       - /var/ansible/phpldapadmin/env.yaml:/container/environment/01-custom/env.yaml:Z
     networks_cli_compatible: yes

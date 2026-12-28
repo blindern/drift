@@ -68,6 +68,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ ldap_toolbox_ipv4_address }}"
+        mac_address: "{{ ldap_toolbox_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     volumes:
       - /var/mnt/data:/data

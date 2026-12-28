@@ -43,6 +43,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ nginx_front_1_ipv4_address }}"
+        mac_address: "{{ nginx_front_1_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     published_ports:
       - "0.0.0.0:80:80"

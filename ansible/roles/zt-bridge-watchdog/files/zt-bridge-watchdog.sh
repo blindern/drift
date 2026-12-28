@@ -2,8 +2,8 @@
 # Detects and recovers containers stranded on the ZeroTier L2 bridge.
 #
 # Background: incidents/2026-06-01-login-down-postgres-users-api-unreachable-after-fcos-2-reboot.md
-# When a container on the fbs0 bridge is recreated (host reboot / deploy) its
-# MAC can come up without a bridge-route on peer ZeroTier nodes: the container
+# When a container without a fixed MAC is recreated (host reboot / deploy) it
+# can get one that ZeroTier reserves for its own members (starts with 22): it
 # works locally but is isolated cross-host in BOTH directions, while its
 # siblings on the same host are fine. Only `docker restart` of that container
 # fixes it.

@@ -105,6 +105,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ signoz_zookeeper_ipv4_address }}"
+        mac_address: "{{ signoz_zookeeper_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: signoz-zookeeper.zt.foreningenbs.no
     env:
@@ -141,6 +142,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ signoz_clickhouse_ipv4_address }}"
+        mac_address: "{{ signoz_clickhouse_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: signoz-clickhouse.zt.foreningenbs.no
     env:
@@ -217,6 +219,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ signoz_otel_collector_ipv4_address }}"
+        mac_address: "{{ signoz_otel_collector_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: signoz-otel-collector.zt.foreningenbs.no
     env:
@@ -270,6 +273,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ signoz_ipv4_address }}"
+        mac_address: "{{ signoz_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: signoz.zt.foreningenbs.no
     env:

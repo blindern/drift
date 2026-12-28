@@ -56,6 +56,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ ldap_master_ipv4_address }}"
+        mac_address: "{{ ldap_master_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: ldap-master.zt.foreningenbs.no
     volumes:

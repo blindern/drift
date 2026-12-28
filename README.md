@@ -76,6 +76,8 @@ more HA capabilities or a platform to control services deployment.
   in this network.
   Each host has its own internal IP-range so ad-hoc containers can get
   IPs in this network.
+  Services get a fixed MAC address from their IP (`service_mac` filter), since
+  ZeroTier can't reach containers whose random MAC starts with `22`.
 - All services run as Docker containers. The containers gets a static
   internal IPs and all containers can reach any other service on any host.
 - Services should be reached only by using its hostname, such as

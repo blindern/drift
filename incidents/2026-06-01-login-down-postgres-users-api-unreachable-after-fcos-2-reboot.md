@@ -41,6 +41,8 @@ Evidence gathered this time (which the prior reports left as "mechanism not conf
 
 Conclusion: only recreating the container's veth (`docker restart`) reliably clears the stranding. No owner-side network action repairs an already-stranded MAC.
 
+**Mechanism found 2026-12-29:** ZeroTier reserves one first octet for the MACs of its own members, derived from the network ID (`22` for ours). It sends unicast to such a MAC to the ZeroTier member the MAC encodes instead of over the bridge ([`Switch.cpp`](https://github.com/zerotier/ZeroTierOne/blob/main/node/Switch.cpp), `firstOctetForNetwork`). Docker picks random MACs, so about 1 in 64 containers got one: `22:86:f6:1d:6e:03` above, and `22:be:9d:34:82:68` when smaabruket-availability-api was unreachable on 2026-12-28. Services now get a fixed MAC from their IP (`ansible/filter_plugins/service_mac.py`).
+
 ## Resolution
 
 ```sh

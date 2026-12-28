@@ -39,6 +39,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ slack_invite_automation_ipv4_address }}"
+        mac_address: "{{ slack_invite_automation_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     log_driver: journald
     env_file: /var/ansible/slack-invite-automation/variables.env

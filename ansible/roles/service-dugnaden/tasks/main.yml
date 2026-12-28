@@ -53,6 +53,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ dugnaden_ipv4_address }}"
+        mac_address: "{{ dugnaden_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     env:
       DATABASE_HOST: mysql-1.zt.foreningenbs.no

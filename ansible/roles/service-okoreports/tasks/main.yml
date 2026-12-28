@@ -62,6 +62,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ okoreports_backend_ipv4_address }}"
+        mac_address: "{{ okoreports_backend_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     volumes:
       - /var/mnt/data/okoreports-reports:/var/okoreports/reports:Z
@@ -80,5 +81,6 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ okoreports_frontend_ipv4_address }}"
+        mac_address: "{{ okoreports_frontend_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     log_driver: journald
