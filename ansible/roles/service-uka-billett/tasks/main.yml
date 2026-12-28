@@ -71,6 +71,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ uka_billett_fpm_ipv4_address }}"
+        mac_address: "{{ uka_billett_fpm_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     env_file: /var/ansible/uka-billett/fpm-secrets.env
     hostname: uka-billett-fpm.zt.foreningenbs.no
@@ -88,6 +89,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ uka_billett_proxy_ipv4_address }}"
+        mac_address: "{{ uka_billett_proxy_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: uka-billett-proxy.zt.foreningenbs.no
     log_driver: journald
@@ -102,6 +104,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ uka_billett_frontend_ipv4_address }}"
+        mac_address: "{{ uka_billett_frontend_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: uka-billett-frontend.zt.foreningenbs.no
     log_driver: journald

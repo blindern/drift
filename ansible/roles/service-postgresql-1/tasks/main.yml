@@ -42,6 +42,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ postgresql_1_ipv4_address }}"
+        mac_address: "{{ postgresql_1_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     volumes:
       - /var/ansible/postgresql-1/postgresql.conf:/postgresql.conf:Z

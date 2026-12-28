@@ -43,6 +43,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ phpmyadmin_ipv4_address }}"
+        mac_address: "{{ phpmyadmin_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     volumes:
       - /var/ansible/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php:ro,Z

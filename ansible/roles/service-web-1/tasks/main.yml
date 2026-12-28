@@ -79,6 +79,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ web_1_ipv4_address }}"
+        mac_address: "{{ web_1_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: web-1.zt.foreningenbs.no
     volumes:

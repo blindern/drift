@@ -54,6 +54,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ intern_backend_ipv4_address }}"
+        mac_address: "{{ intern_backend_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     env_file: /var/ansible/intern/backend-secrets.env
     hostname: intern-backend.zt.foreningenbs.no
@@ -69,6 +70,7 @@
     networks:
       - name: fbs0
         ipv4_address: "{{ intern_calendar_api_ipv4_address }}"
+        mac_address: "{{ intern_calendar_api_ipv4_address | service_mac }}"
     networks_cli_compatible: yes
     hostname: intern-calendar-api.zt.foreningenbs.no
     log_driver: journald
