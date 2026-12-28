@@ -19,5 +19,5 @@
   "deployer_uka_webserver_image": "ghcr.io/blindern/uka-webserver@sha256:3830cc29b07581658c9520fda45cb9f541d206c9a2e5bef6fc80ef6e3ed20a61",
   "deployer_users_api_image": "europe-north2-docker.pkg.dev/foreningenbs/fbs-docker/users-api@sha256:6c063cfb89fc3ae349940bf556c296d67249b2fa873bb6b65e5d474c0ed039a9",
   "deployer_web_1_image": "ghcr.io/blindern/internal-web-1@sha256:9301df0038095441cd80f556b840257a056b833bb699a827dbbe97da178214fc",
-  "deployer_webdavcgi_image": "ghcr.io/blindern/webdavcgi@sha256:cafb66fa64055e1bd694c85f8b1598a9393a025f2568fcc2d89f6f0344f3c3d7"
+  "deployer_webdavcgi_image": "ghcr.io/blindern/webdavcgi@sha256:63dded79e1a642ed179d329be0fdb89f77f1c3ebeeb3d99b0df65325d1ccd230"
 }
