@@ -1,1 +1,1 @@
-phpldapadmin_image: osixia/phpldapadmin:0.9.0@sha256:d112b82be1336f91e028b0348755133fda333992355b533419355a65c32ff9ad # renovate
+phpldapadmin_image: phpldapadmin/phpldapadmin:2.3.13@sha256:c29df275d4d4c364a63cb0ae8dacd4ab753dfbd444b2d05eecd05725dbdb9c16 # renovate

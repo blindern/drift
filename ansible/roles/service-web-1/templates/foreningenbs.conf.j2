@@ -78,11 +78,17 @@
     MellonEnable "auth"
   </Location>
 
-  RewriteRule ^/tools/(phpmyadmin|phpldapadmin|pgadmin)$ /tools/$1/ [R=301,L]
+  RewriteRule ^/tools/(phpmyadmin|phpldapadmin|phpldapadmin-slave|pgadmin)$ /tools/$1/ [R=301,L]
   ProxyPass /tools/phpmyadmin/ http://phpmyadmin.zt.foreningenbs.no/
   ProxyPassReverse /tools/phpmyadmin/ http://phpmyadmin.zt.foreningenbs.no/
-  ProxyPass /tools/phpldapadmin/ http://phpldapadmin.zt.foreningenbs.no/
-  ProxyPassReverse /tools/phpldapadmin/ http://phpldapadmin.zt.foreningenbs.no/
+  ProxyPass /tools/phpldapadmin/ http://phpldapadmin.zt.foreningenbs.no:8080/
+  <Location /tools/phpldapadmin/>
+    RequestHeader set X-Forwarded-Prefix /tools/phpldapadmin
+  </Location>
+  ProxyPass /tools/phpldapadmin-slave/ http://phpldapadmin-slave.zt.foreningenbs.no:8080/
+  <Location /tools/phpldapadmin-slave/>
+    RequestHeader set X-Forwarded-Prefix /tools/phpldapadmin-slave
+  </Location>
   ProxyPass /tools/pgadmin/ http://pgadmin.zt.foreningenbs.no/tools/pgadmin/
   ProxyPassReverse /tools/pgadmin/ http://pgadmin.zt.foreningenbs.no/tools/pgadmin/
 

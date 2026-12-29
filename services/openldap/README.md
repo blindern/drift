@@ -4,7 +4,11 @@ For mer informasjon om LDAP-oppsettet se
 https://foreningenbs.no/confluence/display/FBS/LDAP
 
 For enkle endringer i LDAP bruk https://foreningenbs.no/tools/phpldapadmin/
-([passord](https://foreningenbs.no/confluence/display/IT/LDAP+adminpass))
+([passord](https://foreningenbs.no/confluence/display/IT/LDAP+adminpass)).
+Logg inn med `cn=admin,dc=foreningenbs,dc=no`, som gir tilgang til både data og `cn=config`.
+
+`ldap-slave` har sin egen side: https://foreningenbs.no/tools/phpldapadmin-slave/.
+Data må endres på `ldap-master`, mens `cn=config` ikke replikeres og endres på hver server.
 
 ## Teste OpenLDAP lokalt
 
@@ -58,7 +62,9 @@ ldapsearch -Y EXTERNAL -Q -H ldapi:/// -LLL -b cn=config dn
 Men man kan også bruke
 [admin-passordet](https://foreningenbs.no/confluence/display/IT/LDAP+adminpass)
 for enten `cn=admin,dc=foreningenbs,dc=no` (data)
-eller `cn=admin,cn=config` (config):
+eller `cn=admin,cn=config` (config). Den første har også tilgang til config, via
+`olcAccess` på `olcDatabase={0}config,cn=config` på begge serverne. Den andre virker
+ikke i phpLDAPadmin.
 
 ```bash
 ldapsearch -x -W -D cn=admin,dc=foreningenbs,dc=no -H ldaps://ldap-master.zt.foreningenbs.no/ -LLL -b ou=Users,dc=foreningenbs,dc=no name
