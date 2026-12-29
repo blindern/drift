@@ -8,7 +8,7 @@
   "deployer_intern_backend_image": "ghcr.io/blindern/intern-backend@sha256:22fcae691256c72382857017513486069ee7ed0a62e2ea8c94611ceddd4e5d40",
   "deployer_intern_calendar_api_image": "ghcr.io/blindern/intern-calendar-api@sha256:2177258650d705562dea55c1c387001421622e54b40b7ddf893b0d5997241f99",
   "deployer_ldap_master_image": "ghcr.io/blindern/openldap@sha256:852998eeb944a4f7efef2095b86d7a9960115b2d9e78c57c0e25840f21959b6d",
-  "deployer_ldap_slave_image": "ghcr.io/blindern/openldap@sha256:fd11b7bc5faf66a2a5567850dbd0a2db458c75625fc4afefa8bab06c4880d421",
+  "deployer_ldap_slave_image": "ghcr.io/blindern/openldap@sha256:852998eeb944a4f7efef2095b86d7a9960115b2d9e78c57c0e25840f21959b6d",
   "deployer_ldap_toolbox_image": "ghcr.io/blindern/ldap-toolbox@sha256:1a3481f78bc62851e9256f06eff58f97ca6e4c06f12844453219a6fe3f53e3b8",
   "deployer_simplesamlphp_image": "ghcr.io/blindern/simplesamlphp@sha256:0b558fdaee75712d0d490f251b499cbd295914e7500e1771de55c82d5b06de36",
   "deployer_slack_invite_automation_image": "ghcr.io/blindern/slack-invite-automation@sha256:53f4c64b56a96c261b1dc95a8e271cd1d16768d8e54972ab8f2fb015134d6237",
