@@ -8,17 +8,20 @@ ENV OTEL_JAVAAGENT_VERSION=v2.34.0
 RUN curl -Ls "https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/${OTEL_JAVAAGENT_VERSION}/opentelemetry-javaagent.jar" \
       -o /opt/opentelemetry-javaagent.jar
 
+# renovate: datasource=maven depName=com.mysql:mysql-connector-j
+ENV MYSQL_CONNECTOR_VERSION=8.4.0
+
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
       xmlstarlet \
     ; \
     rm -rf /var/lib/apt/lists/*; \
-    curl -Ls "https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-8.4.0.tar.gz" \
+    curl -Ls "https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-${MYSQL_CONNECTOR_VERSION}.tar.gz" \
       | tar -xz --directory "${CONFLUENCE_INSTALL_DIR}/confluence/WEB-INF/lib" \
             --strip-components=1 \
             --no-same-owner \
-            "mysql-connector-j-8.4.0/mysql-connector-j-8.4.0.jar"
+            "mysql-connector-j-${MYSQL_CONNECTOR_VERSION}/mysql-connector-j-${MYSQL_CONNECTOR_VERSION}.jar"
 
 # set autowatch to false
 #   see https://jira.atlassian.com/browse/CONF-22070

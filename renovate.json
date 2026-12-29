@@ -79,6 +79,11 @@
       "allowedVersions": "<9"
     },
     {
+      "description": "Atlassian tests Confluence 10.2 with 9.4.0",
+      "matchDepNames": ["com.mysql:mysql-connector-j"],
+      "allowedVersions": "<=9.4.0"
+    },
+    {
       "matchFileNames": ["ansible/**"],
       "additionalBranchPrefix": "v{{currentVersion}}-",
       "commitMessageExtra": "from {{currentVersion}} to {{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isSingleVersion}}{{prettyNewVersion}}{{else}}{{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{#if isMajor}} (major){{/if}}"
