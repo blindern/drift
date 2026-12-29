@@ -9,7 +9,7 @@ RUN curl -Ls "https://github.com/open-telemetry/opentelemetry-java-instrumentati
       -o /opt/opentelemetry-javaagent.jar
 
 # renovate: datasource=maven depName=com.mysql:mysql-connector-j
-ENV MYSQL_CONNECTOR_VERSION=8.4.0
+ENV MYSQL_CONNECTOR_VERSION=9.4.0
 
 RUN set -eux; \
     apt-get update; \
