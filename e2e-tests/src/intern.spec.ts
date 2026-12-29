@@ -9,7 +9,7 @@ test("can login at foreningenbs.no (intern)", { tag: ["@intern", "@simplesamlphp
 
   const response = (await page.goto("https://foreningenbs.no"))!
 
-  await page.waitForSelector(".index-matmeny", { state: "visible" })
+  await expect(page.getByRole("heading", { name: "Matmeny" })).toBeVisible()
   expect(
     response.status(),
     "should respond with correct status code",
