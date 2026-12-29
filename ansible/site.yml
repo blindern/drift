@@ -177,7 +177,15 @@
     - role: service-phpldapadmin
       tags: service-phpldapadmin
       vars:
+        phpldapadmin_name: phpldapadmin
+        phpldapadmin_ldap_server: ldap-master
         phpldapadmin_ipv4_address: "172.25.16.11"
+    - role: service-phpldapadmin
+      tags: service-phpldapadmin
+      vars:
+        phpldapadmin_name: phpldapadmin-slave
+        phpldapadmin_ldap_server: ldap-slave
+        phpldapadmin_ipv4_address: "172.25.16.19"
     - role: service-phpmyadmin
       tags: service-phpmyadmin
       vars:

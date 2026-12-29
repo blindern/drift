@@ -135,6 +135,7 @@ See https://foreningenbs.no/confluence/display/FBS/Kundedetaljer+Domeneshop for 
   - 172.25.16.16 webdavcgi.zt.foreningenbs.no
   - 172.25.16.17 intern-calendar-api.zt.foreningenbs.no
   - 172.25.16.18 gatus.zt.foreningenbs.no
+  - 172.25.16.19 phpldapadmin-slave.zt.foreningenbs.no
   - 172.25.16.30 ldap-master.zt.foreningenbs.no
   - 172.25.16.31 ldap-slave.zt.foreningenbs.no
   - 172.25.16.40 mysql-1.zt.foreningenbs.no
