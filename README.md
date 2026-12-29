@@ -84,6 +84,8 @@ more HA capabilities or a platform to control services deployment.
   `users-api.zt.foreningenbs.no`. Published services are only published
   on the host they are running.
 
+Known leftovers to clean up are listed in [TECH-DEBT.md](./TECH-DEBT.md).
+
 ## Network details
 
 Note: ZeroTier DNS entries (`*.zt`) can be managed via `dns/manage-record.sh`.
