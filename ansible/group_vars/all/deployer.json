@@ -1,7 +1,7 @@
 {
   "deployer_otel_collector_image": "ghcr.io/blindern/otel-collector@sha256:784da7d36eeb6287d6cb881eb24996239ab75aff2cb8df6d0d0030a93b4e7fcf",
   "deployer_confluence_image": "ghcr.io/blindern/confluence@sha256:4bc5fd8adf6df3fce0b3f5229164b3fbfa9d47f681c94dec034f933248a2b8d8",
-  "deployer_deployer_primary_image": "ghcr.io/blindern/deployer@sha256:bd1b40e37522e85b85e0bdba3dbca3a6262076f4bc157644a49b771b93e13dbe",
+  "deployer_deployer_primary_image": "ghcr.io/blindern/deployer@sha256:eb6f31b17ca78175f16eb25cbfbf780601d7896f48014d3a2afebf92681a57b4",
   "deployer_deployer_secondary_image": "ghcr.io/blindern/deployer@sha256:eb6f31b17ca78175f16eb25cbfbf780601d7896f48014d3a2afebf92681a57b4",
   "deployer_dugnaden_image": "blindern/dugnaden@sha256:729d5732b0d2ce30eaf70025e14035ace8521cb6aba3ef0e274aa04c49caf720",
   "deployer_energi_extractor_image": "ghcr.io/blindern/energi-extractor@sha256:20c7c7ffd6f8df1aa87358c03fe1401d7f3f683273f3bca89ab0a80ecbe78a1c",
