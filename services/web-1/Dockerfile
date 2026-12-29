@@ -16,6 +16,7 @@ RUN set -eux; \
 
 RUN set -eux; \
     a2enmod \
+      headers \
       ldap \
       proxy_http \
       proxy_html \
