@@ -224,6 +224,13 @@
     "type": "A"
   },
   {
+    "data": "172.25.16.19",
+    "host": "phpldapadmin-slave.zt",
+    "id": 9019475,
+    "ttl": 3600,
+    "type": "A"
+  },
+  {
     "data": "172.25.16.11",
     "host": "phpldapadmin.zt",
     "id": 2534121,
