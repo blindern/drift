@@ -1,4 +1,4 @@
-FROM php:8.5.14-apache@sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e
+FROM php:8.6.1-apache@sha256:e3165d36189834070b41574d388dbd831cc5ecfefe0e925e2bcc49dfdf42fca5
 
 RUN set -eux; \
     apt-get update; \
