@@ -18,3 +18,18 @@ To clean up, from February 2027:
 
 Do not drop `uka_11`–`uka_14` (the sites for 2011–2014 still use them) or
 `uka_billett` (the ticket system).
+
+## PHP 8.6 for billett and the login service
+
+web-1 and uka-web run PHP 8.6. [billett](https://github.com/blindern/billett/pull/247)
+and `simplesamlphp` are still on 8.5, because the protobuf extension does not
+compile on 8.6 until version 5.38.0 (protobuf 38). There is no hurry: 8.5 gets
+security fixes until the end of 2029.
+
+The official 8.6 image no longer includes `mbstring` or `pecl`, so install or
+replace them in the Dockerfile.
+
+1. Finish the billett PR. How to is in its comments.
+2. In `simplesamlphp`, move to protobuf 38 and `league/oauth2-client` 2.10.1 or
+   newer, and remove the PHP 8.5 pin in `renovate.json`. Test a full login
+   locally first, since every service depends on it.
