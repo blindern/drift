@@ -1,0 +1,120 @@
+# Not in use by residents yet: it checks logins against the real LDAP server,
+# but prints to a simulated printer and bills to a test database.
+# To go live, empty printerserver-spool so that no test jobs reach the real printer,
+# remove the test tasks and network, and change the printer and database.
+
+- name: Ensure config directory exists
+  file:
+    path: /var/ansible/printerserver
+    state: directory
+    owner: root
+    group: root
+    mode: 0700
+
+- name: Copy ca cert
+  copy:
+    dest: /var/ansible/printerserver/ca.crt
+    src: "{{ playbook_dir }}/../certs/ca.crt"
+    owner: root
+    group: root
+    mode: 0644
+  register: file_copied1
+
+- name: Write database address
+  copy:
+    dest: /var/ansible/printerserver/database
+    content: |
+      host=printerserver-test-db dbname=pykota user=pykotaadmin password=test
+    owner: root
+    group: root
+    mode: 0600
+  register: file_copied2
+
+- name: Get test files
+  get_url:
+    url: "https://raw.githubusercontent.com/blindern/printerserver/{{ printerserver_test_files_commit }}/tests/{{ item }}"
+    dest: "/var/ansible/printerserver/{{ item | basename }}"
+    force: yes
+    owner: root
+    group: root
+    mode: 0644
+  with_items:
+    - printer.py
+    - db/init.sql
+  register: test_files
+
+- name: Create test network
+  docker_network:
+    name: printerserver-test
+    internal: yes
+
+- name: Start test database
+  docker_container:
+    name: printerserver-test-db
+    state: started
+    image: "{{ printerserver_test_db_image }}"
+    restart_policy: unless-stopped
+    networks:
+      - name: printerserver-test
+    networks_cli_compatible: yes
+    env:
+      POSTGRES_DB: pykota
+      POSTGRES_PASSWORD: test
+    volumes:
+      - /var/ansible/printerserver/init.sql:/docker-entrypoint-initdb.d/init.sql:Z
+    log_driver: journald
+
+- name: Get current printerserver image info
+  docker_image_info:
+    name: "{{ printerserver_image }}"
+  register: printerserver_image_before
+
+- name: Pull printerserver image
+  docker_image:
+    name: "{{ printerserver_image }}"
+    source: pull
+  register: printerserver_image_pull
+  changed_when: >-
+    printerserver_image_before.images | length == 0 or
+    printerserver_image_before.images[0].Id != printerserver_image_pull.image.Id
+
+- name: Start simulated printer
+  docker_container:
+    name: printerserver-test-printer
+    state: started
+    image: "{{ printerserver_image }}"
+    command: ["python3", "/printer.py"]
+    init: yes
+    restart_policy: unless-stopped
+    networks:
+      - name: printerserver-test
+    networks_cli_compatible: yes
+    volumes:
+      - /var/ansible/printerserver/printer.py:/printer.py:Z
+    log_driver: journald
+    restart: "{{ test_files.changed }}"
+
+- name: Start printerserver container
+  docker_container:
+    name: printerserver
+    state: started
+    image: "{{ printerserver_image }}"
+    restart_policy: unless-stopped
+    # Stopping waits for the current job to be printed and billed.
+    stop_timeout: 600
+    networks:
+      - name: fbs0
+        ipv4_address: "{{ printerserver_ipv4_address }}"
+        mac_address: "{{ printerserver_ipv4_address | service_mac }}"
+      - name: printerserver-test
+    networks_cli_compatible: yes
+    hostname: printerserver.zt.foreningenbs.no
+    env:
+      PRINTER_URI: socket://printerserver-test-printer
+    volumes:
+      - /var/mnt/data/printerserver-spool:/var/spool/cups:Z
+      - /var/mnt/data/printerserver-ssl:/etc/cups/ssl:Z
+      - /var/ansible/printerserver/ca.crt:/etc/fbs/ca.crt:Z
+      - /var/ansible/printerserver/database:/etc/pykota/database:Z
+    log_driver: journald
+    restart: "{{ file_copied1.changed or file_copied2.changed }}"

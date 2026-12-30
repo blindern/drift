@@ -34,6 +34,7 @@
 [![Deploy phpldapadmin](https://github.com/blindern/drift/actions/workflows/deploy-phpldapadmin.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-phpldapadmin.yml?query=branch%3Amain)
 [![Deploy phpmyadmin](https://github.com/blindern/drift/actions/workflows/deploy-phpmyadmin.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-phpmyadmin.yml?query=branch%3Amain)
 [![Deploy postgresql-1](https://github.com/blindern/drift/actions/workflows/deploy-postgresql-1.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-postgresql-1.yml?query=branch%3Amain)
+[![Deploy printerserver](https://github.com/blindern/drift/actions/workflows/deploy-printerserver.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-printerserver.yml?query=branch%3Amain)
 [![Deploy signoz](https://github.com/blindern/drift/actions/workflows/deploy-signoz.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-signoz.yml?query=branch%3Amain)
 [![Deploy simplesamlphp](https://github.com/blindern/drift/actions/workflows/deploy-simplesamlphp.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-simplesamlphp.yml?query=branch%3Amain)
 [![Deploy slack-invite-automation](https://github.com/blindern/drift/actions/workflows/deploy-slack-invite-automation.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-slack-invite-automation.yml?query=branch%3Amain)
@@ -158,6 +159,7 @@ See https://foreningenbs.no/confluence/display/FBS/Kundedetaljer+Domeneshop for 
   - 172.25.16.55 dugnaden-mysql.zt.foreningenbs.no (decommissioned)
   - 172.25.16.56 ldap-toolbox.zt.foreningenbs.no
   - 172.25.16.57 pgadmin.zt.foreningenbs.no
+  - 172.25.16.58 printerserver.zt.foreningenbs.no (test, residents still use p.zt.foreningenbs.no)
   - 172.25.16.60 signoz-zookeeper.zt.foreningenbs.no
   - 172.25.16.61 signoz-clickhouse.zt.foreningenbs.no
   - 172.25.16.62 signoz-otel-collector.zt.foreningenbs.no (OTLP: 4317/4318)

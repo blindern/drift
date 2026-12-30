@@ -91,6 +91,14 @@
     }
   },
   {
+    "service_name": "printerserver",
+    "ansible_tag": "service-printerserver",
+    "ansible_host": "fcos-3",
+    "mappings": {
+      "image": "deployer_printerserver_image"
+    }
+  },
+  {
     "service_name": "simplesamlphp",
     "ansible_tag": "service-simplesamlphp",
     "ansible_host": "fcos-3",
