@@ -1,4 +1,4 @@
 signoz_zookeeper_image: signoz/zookeeper:3.9.3@sha256:2982759ec21211d52514154a5c87d2bbe6725d94cfa864cdfea2f7040b7bd365 # renovate
-signoz_clickhouse_image: clickhouse/clickhouse-server:26.12.8-ubuntu@sha256:80f2a56ec31e8c2bf09a0e2bf84993e9880fb0d93dff72882d71d48014134ed2 # renovate
+signoz_clickhouse_image: clickhouse/clickhouse-server:26.12.9-ubuntu@sha256:f4ef64c39c02031ec11161bbb68a39e67cace9f6d988e87a54d31a408bb2b875 # renovate
 signoz_otel_collector_image: signoz/signoz-otel-collector:v0.166.1@sha256:37728d9a46b237901b0a407ca57d21d500089e54c0c3e7e8b63ed95c545ec208 # renovate
 signoz_image: signoz/signoz:v0.157.2@sha256:9317fbd5fbb253dbba1e0d8335132165b4e6c2de9fc475a2820f3d24b4f66077 # renovate
