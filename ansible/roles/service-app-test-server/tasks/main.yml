@@ -1,0 +1,29 @@
+- name: Get current app-test-server image info
+  docker_image_info:
+    name: "{{ app_test_server_image }}"
+  register: app_test_server_image_before
+
+- name: Pull app-test-server image
+  docker_image:
+    name: "{{ app_test_server_image }}"
+    source: pull
+  register: app_test_server_image_pull
+  changed_when: >-
+    app_test_server_image_before.images | length == 0 or
+    app_test_server_image_before.images[0].Id != app_test_server_image_pull.image.Id
+
+- name: Start app-test-server container
+  docker_container:
+    name: app-test-server
+    state: started
+    image: "{{ app_test_server_image }}"
+    restart_policy: unless-stopped
+    init: yes
+    # Anyone can use it, and nginx-front-1 is on the same host.
+    memory: 256m
+    networks:
+      - name: fbs0
+        ipv4_address: "{{ app_test_server_ipv4_address }}"
+        mac_address: "{{ app_test_server_ipv4_address | service_mac }}"
+    networks_cli_compatible: yes
+    log_driver: journald

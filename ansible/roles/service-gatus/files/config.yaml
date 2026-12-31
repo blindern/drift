@@ -34,6 +34,14 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5000"
 
+  - name: foreningenbs.no/app-test
+    group: public
+    url: "https://foreningenbs.no/app-test/test/clock"
+    interval: 2m
+    conditions:
+      - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5000"
+
   - name: foreningenbs.no/confluence
     group: public
     url: "https://foreningenbs.no/confluence/"

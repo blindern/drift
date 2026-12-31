@@ -10,6 +10,14 @@
     "ansible_host": "all"
   },
   {
+    "service_name": "app-test-server",
+    "ansible_tag": "service-app-test-server",
+    "ansible_host": "fcos-3",
+    "mappings": {
+      "image": "deployer_app_test_server_image"
+    }
+  },
+  {
     "service_name": "confluence",
     "ansible_tag": "service-confluence",
     "ansible_host": "fcos-1",

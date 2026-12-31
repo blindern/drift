@@ -153,6 +153,11 @@
       vars:
         energi_extractor_image: "{{ deployer_energi_extractor_image }}"
         energi_extractor_ipv4_address: "172.25.16.54"
+    - role: service-app-test-server
+      tags: service-app-test-server
+      vars:
+        app_test_server_image: "{{ deployer_app_test_server_image }}"
+        app_test_server_ipv4_address: "172.25.16.59"
     - role: service-web-1
       tags: service-web-1
       vars:
