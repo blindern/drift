@@ -12,17 +12,17 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/blindern/simplesamlphp-module-fbs",
-                "reference": "bdd83fa04037ac8b977011781cb5b8f5388c65d2"
+                "reference": "590c7596ae84e45c064df6bd4ecc5e080f5e3b96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/blindern/simplesamlphp-module-fbs/zipball/bdd83fa04037ac8b977011781cb5b8f5388c65d2",
-                "reference": "bdd83fa04037ac8b977011781cb5b8f5388c65d2",
+                "url": "https://api.github.com/repos/blindern/simplesamlphp-module-fbs/zipball/590c7596ae84e45c064df6bd4ecc5e080f5e3b96",
+                "reference": "590c7596ae84e45c064df6bd4ecc5e080f5e3b96",
                 "shasum": ""
             },
             "require": {
-                "simplesamlphp/assert": "^2",
-                "simplesamlphp/composer-module-installer": "^1",
+                "simplesamlphp/assert": "^2 || ^4",
+                "simplesamlphp/composer-module-installer": "^1 || ^2",
                 "simplesamlphp/simplesamlphp": "^2",
                 "symfony/http-foundation": "^7"
             },
@@ -42,7 +42,7 @@
                 "authentication",
                 "foreningenbs"
             ],
-            "time": "2026-09-02T22:38:19+00:00"
+            "time": "2026-12-31T01:23:59+00:00"
         },
         {
             "name": "brick/math",
