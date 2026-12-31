@@ -11,7 +11,7 @@
   "deployer_ldap_slave_image": "ghcr.io/blindern/openldap@sha256:852998eeb944a4f7efef2095b86d7a9960115b2d9e78c57c0e25840f21959b6d",
   "deployer_ldap_toolbox_image": "ghcr.io/blindern/ldap-toolbox@sha256:1a3481f78bc62851e9256f06eff58f97ca6e4c06f12844453219a6fe3f53e3b8",
   "deployer_printerserver_image": "europe-north2-docker.pkg.dev/foreningenbs/fbs-docker/printerserver@sha256:75e8fe8f8ceab93d64d8048185bb6bb4b151c71f1aa99f6aa4bec1d70fa96b23",
-  "deployer_simplesamlphp_image": "ghcr.io/blindern/simplesamlphp@sha256:0b558fdaee75712d0d490f251b499cbd295914e7500e1771de55c82d5b06de36",
+  "deployer_simplesamlphp_image": "ghcr.io/blindern/simplesamlphp@sha256:42c7c0a4f1feccd13c716bad1b10d3da82c4a7a0eb1a64bc880eb921c1c2ac97",
   "deployer_slack_invite_automation_image": "ghcr.io/blindern/slack-invite-automation@sha256:53f4c64b56a96c261b1dc95a8e271cd1d16768d8e54972ab8f2fb015134d6237",
   "deployer_smaabruket_availability_api_image": "ghcr.io/blindern/smaabruket-availability-api@sha256:ed8b6c5ba756092980af5887370fde4d0472d793d12e748f4dbb39bdfed36bb3",
   "deployer_uka_billett_proxy_image": "ghcr.io/blindern/billett-proxy@sha256:55051010279eec1639b6ddcabd96e657d9b4985bdb0e8f7e11874a25a604e4de",
