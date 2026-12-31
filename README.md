@@ -161,7 +161,7 @@ See https://foreningenbs.no/confluence/display/FBS/Kundedetaljer+Domeneshop for 
   - 172.25.16.56 ldap-toolbox.zt.foreningenbs.no
   - 172.25.16.57 pgadmin.zt.foreningenbs.no
   - 172.25.16.58 printerserver.zt.foreningenbs.no (test, residents still use p.zt.foreningenbs.no)
-  - 172.25.16.59 app-test-server.zt.foreningenbs.no (test server for the mobile app)
+  - 172.25.16.59 app-test-server.zt.foreningenbs.no (laundry in the mobile app, on trial)
   - 172.25.16.60 signoz-zookeeper.zt.foreningenbs.no
   - 172.25.16.61 signoz-clickhouse.zt.foreningenbs.no
   - 172.25.16.62 signoz-otel-collector.zt.foreningenbs.no (OTLP: 4317/4318)

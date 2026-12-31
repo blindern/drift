@@ -19,8 +19,10 @@
     image: "{{ app_test_server_image }}"
     restart_policy: unless-stopped
     init: yes
-    # Anyone can use it, and nginx-front-1 is on the same host.
+    # nginx-front-1 is on the same host.
     memory: 256m
+    env:
+      REAL_USERS: "1"
     networks:
       - name: fbs0
         ipv4_address: "{{ app_test_server_ipv4_address }}"

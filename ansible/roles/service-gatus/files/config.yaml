@@ -34,12 +34,21 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5000"
 
-  - name: foreningenbs.no/app-test
+  - name: foreningenbs.no/intern/api/app/plan
     group: public
-    url: "https://foreningenbs.no/app-test/test/clock"
+    url: "https://foreningenbs.no/intern/api/app/plan?from=2027-01-04&to=2027-01-04"
     interval: 2m
     conditions:
       - "[STATUS] == 200"
+      - "[RESPONSE_TIME] < 5000"
+
+  # The laundry server asks intern who the user is, so 401 shows that both work.
+  - name: foreningenbs.no/intern/api/app/laundry
+    group: public
+    url: "https://foreningenbs.no/intern/api/app/laundry/mine"
+    interval: 2m
+    conditions:
+      - "[STATUS] == 401"
       - "[RESPONSE_TIME] < 5000"
 
   - name: foreningenbs.no/confluence
