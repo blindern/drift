@@ -1,2 +1,2 @@
 printerserver_test_db_image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 # renovate
-printerserver_test_files_commit: 9036a3a2e5c420ef75589dc5a226ad8e6a3dd1a2
+printerserver_test_files_commit: 627222917d9bf4e8effde684244323950853aee8

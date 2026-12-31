@@ -1,7 +1,7 @@
 # Not in use by residents yet: it checks logins against the real LDAP server,
 # but prints to a simulated printer and bills to a test database.
 # To go live, empty printerserver-spool so that no test jobs reach the real printer,
-# remove the test tasks and network, and change the printer and database.
+# remove the test tasks, network and prints, and change the printer and database.
 
 - name: Ensure config directory exists
   file:
@@ -80,6 +80,14 @@
     printerserver_image_before.images | length == 0 or
     printerserver_image_before.images[0].Id != printerserver_image_pull.image.Id
 
+- name: Ensure directory for test prints exists
+  file:
+    path: /var/mnt/data/printerserver-test-prints
+    state: directory
+    owner: root
+    group: root
+    mode: 0700
+
 - name: Start simulated printer
   docker_container:
     name: printerserver-test-printer
@@ -93,6 +101,7 @@
     networks_cli_compatible: yes
     volumes:
       - /var/ansible/printerserver/printer.py:/printer.py:Z
+      - /var/mnt/data/printerserver-test-prints:/prints:Z
     log_driver: journald
     restart: "{{ test_files.changed }}"
 
