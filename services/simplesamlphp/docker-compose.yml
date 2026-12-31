@@ -10,6 +10,8 @@ services:
       # Normal config.
       - ../../ansible/roles/service-simplesamlphp/files/authsources.php:/var/simplesamlphp/config/authsources.php
       - ../../ansible/roles/service-simplesamlphp/files/config.php:/var/simplesamlphp/config/config.php
+      - ../../ansible/roles/service-simplesamlphp/files/module_oidc.php:/var/simplesamlphp/config/module_oidc.php
+      - ../../ansible/roles/service-simplesamlphp/files/oidc-setup.php:/var/simplesamlphp/config/oidc-setup.php
       - ../../ansible/roles/service-simplesamlphp/files/secrets.php:/var/simplesamlphp/config/secrets.php
       # Metadata.
       - ../../ansible/roles/service-simplesamlphp/files/saml20-idp-hosted.php:/var/simplesamlphp/metadata/saml20-idp-hosted.php
@@ -17,6 +19,8 @@ services:
       # Certs.
       - ./idp-dev.crt:/var/simplesamlphp/cert/idp.foreningenbs.no.crt
       - ./idp-dev.key:/var/simplesamlphp/cert/idp.foreningenbs.no.key
+      - ./idp-dev.crt:/var/simplesamlphp/cert/oidc.pub
+      - ./idp-dev.key:/var/simplesamlphp/cert/oidc.key
       # Storage.
       - simplesamlphp:/storage
       # Dev config override. Imported via config.php.
