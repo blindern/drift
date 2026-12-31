@@ -252,6 +252,13 @@
     "type": "A"
   },
   {
+    "data": "172.25.16.58",
+    "host": "printerserver.zt",
+    "id": 9025362,
+    "ttl": 3600,
+    "type": "A"
+  },
+  {
     "data": "158.39.48.49",
     "host": "signoz",
     "id": 7781250,
