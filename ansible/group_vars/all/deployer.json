@@ -1,5 +1,5 @@
 {
-  "deployer_app_test_server_image": "ghcr.io/blindern/app-test-server@sha256:e37b28b1cdf79fbe6f2991b2d679260febf79bb200465b2f1032c520074892a5",
+  "deployer_app_test_server_image": "ghcr.io/blindern/app-test-server@sha256:e270080400a43b3748ddf21e909dde8e74d28b6c3b5dbde162b3ff58c1903385",
   "deployer_otel_collector_image": "ghcr.io/blindern/otel-collector@sha256:784da7d36eeb6287d6cb881eb24996239ab75aff2cb8df6d0d0030a93b4e7fcf",
   "deployer_confluence_image": "ghcr.io/blindern/confluence@sha256:4bc5fd8adf6df3fce0b3f5229164b3fbfa9d47f681c94dec034f933248a2b8d8",
   "deployer_deployer_primary_image": "ghcr.io/blindern/deployer@sha256:eb6f31b17ca78175f16eb25cbfbf780601d7896f48014d3a2afebf92681a57b4",
