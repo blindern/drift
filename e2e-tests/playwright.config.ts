@@ -7,7 +7,8 @@ export default defineConfig({
   timeout: 120000,
   expect: { timeout: 10000 },
   retries: 3,
-  reporter: process.env.CI ? [["list"], ["github"], ["html"]] : [["list"], ["html"]],
+  // No HTML report in CI: it contains the test user's password, and this repo is public.
+  reporter: process.env.CI ? [["list"], ["github"]] : [["list"], ["html"]],
   projects: [
     {
       name: "chromium",
