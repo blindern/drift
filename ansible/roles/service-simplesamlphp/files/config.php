@@ -96,6 +96,9 @@ $config = [
   "store.sql.username" => "simplesamlphp",
   "store.sql.password" => $simplesamlphp_pg_password,
   "store.sql.prefix" => "simpleSAMLphp",
+  "database.dsn" => "pgsql:host=postgresql-1.zt.foreningenbs.no;dbname=simplesamlphp",
+  "database.username" => "simplesamlphp",
+  "database.password" => $simplesamlphp_pg_password,
   "metadata.sign.enable" => false,
   "metadata.sign.privatekey" => null,
   "metadata.sign.privatekey_pass" => null,
@@ -107,6 +110,7 @@ $config = [
     "authoauth2" => true,
     "fbs" => true,
     "multiauth" => true,
+    "oidc" => true,
   ],
   'headers.security' => [
     'Content-Security-Policy' => "default-src 'none'; frame-ancestors 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://maxcdn.bootstrapcdn.com; font-src 'self' https://maxcdn.bootstrapcdn.com; connect-src 'self'; img-src 'self' data:; base-uri 'none'",

@@ -16,6 +16,8 @@
   with_items:
     - authsources.php
     - config.php
+    - module_oidc.php
+    - oidc-setup.php
     - php.ini
     - secrets.php
     - saml20-idp-hosted.php
@@ -34,6 +36,19 @@
     - idp.foreningenbs.no.crt
     - idp.foreningenbs.no.key
   register: file_copied2
+
+# The key is only accepted without warnings when others can't read it.
+- name: Copy OpenID Connect keys
+  copy:
+    dest: "/var/ansible/simplesamlphp/{{ item }}"
+    src: "{{ playbook_dir }}/../certs/saml/{{ item }}"
+    owner: "33" # www-data in the container
+    group: root
+    mode: "0600"
+  with_items:
+    - oidc.key
+    - oidc.pub
+  register: file_copied3
 
 - name: Get current simplesamlphp image info
   docker_image_info:
@@ -66,6 +81,8 @@
       # Normal config.
       - /var/ansible/simplesamlphp/authsources.php:/var/simplesamlphp/config/authsources.php:Z
       - /var/ansible/simplesamlphp/config.php:/var/simplesamlphp/config/config.php:Z
+      - /var/ansible/simplesamlphp/module_oidc.php:/var/simplesamlphp/config/module_oidc.php:Z
+      - /var/ansible/simplesamlphp/oidc-setup.php:/var/simplesamlphp/config/oidc-setup.php:Z
       - /var/ansible/simplesamlphp/secrets.php:/var/simplesamlphp/config/secrets.php:Z
       # Metadata.
       - /var/ansible/simplesamlphp/saml20-idp-hosted.php:/var/simplesamlphp/metadata/saml20-idp-hosted.php:Z
@@ -73,10 +90,19 @@
       # Certs.
       - /var/ansible/simplesamlphp/idp.foreningenbs.no.crt:/var/simplesamlphp/cert/idp.foreningenbs.no.crt:Z
       - /var/ansible/simplesamlphp/idp.foreningenbs.no.key:/var/simplesamlphp/cert/idp.foreningenbs.no.key:Z
+      - /var/ansible/simplesamlphp/oidc.key:/var/simplesamlphp/cert/oidc.key:Z
+      - /var/ansible/simplesamlphp/oidc.pub:/var/simplesamlphp/cert/oidc.pub:Z
       # Storage.
       - /var/mnt/data/simplesamlphp-storage:/storage:z
     log_driver: journald
-    restart: "{{ file_copied1.changed or file_copied2.changed }}"
+    restart: "{{ file_copied1.changed or file_copied2.changed or file_copied3.changed }}"
+
+- name: Set up OpenID Connect
+  community.docker.docker_container_exec:
+    container: simplesamlphp
+    argv: [php, config/oidc-setup.php]
+  changed_when: false
+  when: not ansible_check_mode
 
 - name: Deploy simplesamlphp otel-filelog config
   copy:
