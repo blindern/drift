@@ -32,15 +32,16 @@
 
 - name: Get test files
   get_url:
-    url: "https://raw.githubusercontent.com/blindern/printerserver/{{ printerserver_test_files_commit }}/tests/{{ item }}"
+    url: "https://raw.githubusercontent.com/blindern/printerserver/{{ printerserver_test_files_commit }}/{{ item }}"
     dest: "/var/ansible/printerserver/{{ item | basename }}"
     force: yes
     owner: root
     group: root
     mode: 0644
   with_items:
-    - printer.py
-    - db/init.sql
+    - tests/printer.py
+    - tests/db/init.sql
+    - pykota/schema.sql
   register: test_files
 
 - name: Create test network
@@ -61,6 +62,7 @@
       POSTGRES_DB: pykota
       POSTGRES_PASSWORD: test
     volumes:
+      - /var/ansible/printerserver/schema.sql:/schema.sql:Z
       - /var/ansible/printerserver/init.sql:/docker-entrypoint-initdb.d/init.sql:Z
     log_driver: journald
 
