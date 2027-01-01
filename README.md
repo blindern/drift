@@ -17,7 +17,6 @@
 **Deploys:**<br>
 [![Deploy Ansible common tag](https://github.com/blindern/drift/actions/workflows/ansible-common.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/ansible-common.yml?query=branch%3Amain)
 [![Deploy all Ansible services](https://github.com/blindern/drift/actions/workflows/ansible-services.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/ansible-services.yml?query=branch%3Amain)
-[![Deploy app-test-server](https://github.com/blindern/drift/actions/workflows/deploy-app-test-server.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-app-test-server.yml?query=branch%3Amain)
 [![Deploy confluence](https://github.com/blindern/drift/actions/workflows/deploy-confluence.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-confluence.yml?query=branch%3Amain)
 [![Deploy deployer](https://github.com/blindern/drift/actions/workflows/ansible-deployer.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/ansible-deployer.yml?query=branch%3Amain)
 [![Deploy dugnaden](https://github.com/blindern/drift/actions/workflows/deploy-dugnaden.yml/badge.svg?branch=main)](https://github.com/blindern/drift/actions/workflows/deploy-dugnaden.yml?query=branch%3Amain)
@@ -161,7 +160,6 @@ See https://foreningenbs.no/confluence/display/FBS/Kundedetaljer+Domeneshop for 
   - 172.25.16.56 ldap-toolbox.zt.foreningenbs.no
   - 172.25.16.57 pgadmin.zt.foreningenbs.no
   - 172.25.16.58 printerserver.zt.foreningenbs.no (test, residents still use p.zt.foreningenbs.no)
-  - 172.25.16.59 app-test-server.zt.foreningenbs.no (laundry in the mobile app, on trial)
   - 172.25.16.60 signoz-zookeeper.zt.foreningenbs.no
   - 172.25.16.61 signoz-clickhouse.zt.foreningenbs.no
   - 172.25.16.62 signoz-otel-collector.zt.foreningenbs.no (OTLP: 4317/4318)

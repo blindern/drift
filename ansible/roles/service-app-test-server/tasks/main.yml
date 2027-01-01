@@ -1,9 +1,0 @@
-- name: Remove app-test-server container
-  docker_container:
-    name: app-test-server
-    state: absent
-
-- name: Remove app-test-server image
-  docker_image:
-    name: "{{ app_test_server_image }}"
-    state: absent
