@@ -200,6 +200,48 @@ To add a new ad-hoc client to the network:
 - Give the client a description so we keep track of what is connected.
 - You should now be able to ping e.g. fcos-1.zt.foreningenbs.no.
 
+### Print servers
+
+Residents print through `p.foreningenbs.no`. It points to fcos-1, where the role
+`printerserver-iptables-forward` sends the traffic on to the old print server
+`p.zt.foreningenbs.no`, a physical machine at the house.
+
+The new one, `printerserver.zt.foreningenbs.no`, runs on fcos-3
+(`service-printerserver`, code in
+[blindern/printerserver](https://github.com/blindern/printerserver)). It is a test
+instance with a simulated printer until we switch.
+
+The printer is only reachable from the network at the house, so the old machine
+forwards two ports to it, for the new print server only:
+
+| Address at the old machine      | Purpose                         |
+| ------------------------------- | ------------------------------- |
+| `p.zt.foreningenbs.no:9100/tcp` | Print jobs                      |
+| `p.zt.foreningenbs.no:161/udp`  | Page counter and status (SNMP)  |
+
+The new print server reaches the printer with
+`PRINTER_URI=socket://p.zt.foreningenbs.no`. Only one print server can use the
+printer at a time, because both bill by the same page counter. Pause the queues on
+the other one first.
+
+The old machine is not managed by Ansible. The forwarding was set up by hand on
+2027-01-01, marked with `printer-forward`:
+
+- `/etc/iptables.rules` has the rules, and drops all other forwarding. It is loaded
+  when the network starts. Load it after a change with
+  `/etc/network/if-pre-up.d/iptables`.
+- `/etc/sysctl.d/60-printer-forward.conf` turns on `net.ipv4.ip_forward`.
+
+To undo it, delete the sysctl file, run `sysctl -w net.ipv4.ip_forward=0`, copy
+`/root/iptables.rules.before-printer-forward` back to `/etc/iptables.rules` and load
+it.
+
+To check it, run this on fcos-3. It answers with the printer's page counter:
+
+```bash
+docker exec printerserver snmpget -v1 -cpublic -Oqv p.zt.foreningenbs.no 1.3.6.1.2.1.43.10.2.1.4.1.1
+```
+
 ### SigNoz (Observability)
 
 SigNoz provides observability (traces, metrics, logs) for our services.
