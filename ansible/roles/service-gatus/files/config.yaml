@@ -42,7 +42,6 @@ endpoints:
       - "[STATUS] == 200"
       - "[RESPONSE_TIME] < 5000"
 
-  # The laundry server asks intern who the user is, so 401 shows that both work.
   - name: foreningenbs.no/intern/api/app/laundry
     group: public
     url: "https://foreningenbs.no/intern/api/app/laundry/mine"
