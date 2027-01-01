@@ -17,7 +17,7 @@
   "deployer_smaabruket_availability_api_image": "ghcr.io/blindern/smaabruket-availability-api@sha256:6c086d33b1f7e74331b8428eca18b9963c91c215d4de90ac583ccf4163b7a526",
   "deployer_uka_billett_proxy_image": "ghcr.io/blindern/billett-proxy@sha256:db621642cde1ea881e6cdd49b2b7f8412a7cca03768b005763864921cc8eb5cd",
   "deployer_uka_billett_fpm_image": "ghcr.io/blindern/billett-backend@sha256:1c4659956ad3c2a96e176b93a5868c3271ddfc937414cebab46a25ed7aa7a730",
-  "deployer_uka_billett_frontend_image": "ghcr.io/blindern/billett-frontend@sha256:e261d81e40feff2e8eb271bfee9ab9f9935a913a067fbc03bd37875c19855bba",
+  "deployer_uka_billett_frontend_image": "ghcr.io/blindern/billett-frontend@sha256:1f21cf7a26b16ad8d366b095c6e46fd7337a2b7c0487498ddf56a84e46d84212",
   "deployer_uka_webserver_image": "ghcr.io/blindern/uka-webserver@sha256:6c038df50889aa97def2811c03677e0604b643ca4d8b6d83194390d9e7db40be",
   "deployer_users_api_image": "europe-north2-docker.pkg.dev/foreningenbs/fbs-docker/users-api@sha256:815553ad8d113afd14bfc0e581862dc9176c368f3ff2156fe57eb4a483d9d716",
   "deployer_web_1_image": "ghcr.io/blindern/internal-web-1@sha256:c21b45919423ef42b3dabf2ce3644d9af7d146e1e974953c02cd335152c4f808",
