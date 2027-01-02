@@ -23,15 +23,14 @@ RUN set -eux; \
             --no-same-owner \
             "mysql-connector-j-${MYSQL_CONNECTOR_VERSION}/mysql-connector-j-${MYSQL_CONNECTOR_VERSION}.jar"
 
-# set autowatch to false
-#   see https://jira.atlassian.com/browse/CONF-22070
-# also set server settings to match our use
-# (Disabled as I've found no way of doing this in Confluence 10)
-# RUN set -x && \
-#     mkdir /tmp/conf && \
-#     cp /opt/atlassian/confluence/confluence/WEB-INF/lib/com.atlassian.confluence.confluence-9.*.jar /tmp/conf/confluence.jar && \
-#     cd /tmp/conf && \
-#     jar xf confluence.jar && \
-#     sed -i '/confluence.prefs.watch.my.own.content/{N;s/\(.*\n.*\)true/\1false/}' preferences-default.xml && \
-#     cp -p preferences-default.xml /opt/atlassian/confluence/confluence/WEB-INF/classes/ && \
-#     rm -rf /tmp/conf
+# Turn off autowatch by default, so editing a page doesn't subscribe you to emails about it.
+# There is no setting for it (https://jira.atlassian.com/browse/CONFSERVER-22070), so rename
+# its key in the class with the hardcoded defaults: without a default, Confluence uses false.
+# The new name must have the same length. WEB-INF/classes takes precedence over the jar.
+RUN --mount=type=bind,source=AutowatchCheck.java,target=/tmp/AutowatchCheck.java \
+    set -eux; \
+    cd "${CONFLUENCE_INSTALL_DIR}/confluence/WEB-INF/classes"; \
+    class=com/atlassian/confluence/impl/user/preferences/UserPreferenceDefaults.class; \
+    jar xf ../lib/com.atlassian.confluence.confluence-[0-9]*.jar "$class"; \
+    LC_ALL=C sed -i 's/confluence.prefs.watch.my.own.content/confluence.prefs.watch.my.own.removed/' "$class"; \
+    java -cp ".:../lib/*" /tmp/AutowatchCheck.java
